@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CG TECH SERVICES</title>
+    <meta charset="UTF-8"/>
+</head>
+<body>
+<th:block th:fragment="estilos">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}" />
+</th:block>
+
+<header th:fragment="cabecero">
+    <h1 th:text="#{plantilla.titulo}">CG TECH SERVICES</h1>
+    <nav>
+        <a th:href="@{/}">Usuarios</a>
+        <a th:href="@{/pedidos}">Pedidos</a>
+        <form th:action="@{/logout}" method="post" style="margin-left:auto;">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </nav>
+</header>
+
+<footer th:fragment="pie">
+    <span th:text="#{plantilla.pie}">© CG Tech Services</span>
+    &nbsp;|&nbsp;
+    <a href="http://www.youtube.com/@cristianjosegarciapaniza9409" target="_blank">Canal de Youtube</a>
+</footer>
+</body>
+</html>

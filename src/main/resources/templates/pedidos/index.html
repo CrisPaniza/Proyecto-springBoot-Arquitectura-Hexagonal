@@ -1,0 +1,99 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos</title>
+    <th:block th:replace="~{plantillas/partes :: estilos}"></th:block>
+</head>
+<body>
+<header th:replace="~{plantillas/partes :: cabecero}"></header>
+
+<div class="contenido">
+    <div class="pagina-titulo">
+        <h2>Lista de Pedidos</h2>
+        <a th:href="@{/pedidos/agregar}" class="btn btn-primario">+ Nuevo Pedido</a>
+    </div>
+
+    <div class="alerta alerta-exito" th:if="${exito}" th:text="${exito}"></div>
+    <div class="alerta alerta-error" th:if="${error}"  th:text="${error}"></div>
+
+    <div style="margin-bottom: 1rem;">
+        <input type="text" id="buscador" placeholder="Buscar por cliente, proveedor, ciudad, estado..."
+               oninput="filtrarTabla()"
+               style="width:100%; max-width:420px; padding:0.6rem 1rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:10px; font-size:0.9rem; color:#fff; font-family:inherit; outline:none;"
+               onfocus="this.style.borderColor='rgba(96,165,250,0.65)'"
+               onblur="this.style.borderColor='rgba(255,255,255,0.18)'" />
+    </div>
+
+    <div class="card">
+        <div class="card-header">Pedidos registrados &nbsp;<span id="contador"></span></div>
+        <div class="tabla-contenedor">
+            <div th:if="${pedidos != null and !pedidos.empty}">
+                <table id="tablaPedidos">
+                    <thead>
+                    <tr>
+                        <th>#</th><th>Fecha</th><th>Cliente</th><th>Proveedor</th>
+                        <th>Ciudad</th><th>Valor</th><th>Propina</th><th>Estado</th>
+                        <th>F. Envío</th><th>F. Entrega</th><th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p: ${pedidos}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.fecha}"></td>
+                        <td th:text="${p.cliente}"></td>
+                        <td th:text="${p.proveedor}"></td>
+                        <td><span th:text="${p.ciudad}"></span>, <small th:text="${p.departamento}"></small></td>
+                        <td th:text="${'$' + #numbers.formatDecimal(p.valor, 1, 'COMMA', 2, 'POINT')}"></td>
+                        <td th:text="${p.propina != null ? '$' + #numbers.formatDecimal(p.propina, 1, 'COMMA', 2, 'POINT') : '-'}"></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${p.estado == 'Pendiente'} ? 'badge-pendiente' :
+                                                  (${p.estado == 'Enviado'}   ? 'badge-enviado'   :
+                                                  (${p.estado == 'Entregado'} ? 'badge-entregado' : 'badge-cancelado'))"
+                                  th:text="${p.estado}"></span>
+                        </td>
+                        <td th:text="${p.fechaEnvio   != null ? p.fechaEnvio   : '-'}"></td>
+                        <td th:text="${p.fechaEntrega != null ? p.fechaEntrega : '-'}"></td>
+                        <td>
+                            <div class="acciones">
+                                <a th:href="@{/pedidos/editar/{id}(id=${p.id})}" class="btn btn-secundario">Editar</a>
+                                <a th:href="@{/pedidos/eliminar/{id}(id=${p.id})}" class="btn btn-peligro"
+                                   onclick="return confirm('¿Eliminar este pedido?')">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <p id="sinResultados" style="display:none; text-align:center; padding:2rem; color:rgba(255,255,255,0.5);">
+                    No se encontraron resultados.
+                </p>
+            </div>
+            <div th:if="${pedidos == null or pedidos.empty}" class="tabla-vacia">
+                <p>No hay pedidos registrados aún.</p>
+                <a th:href="@{/pedidos/agregar}" class="btn btn-primario">Crear el primero</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{plantillas/partes :: pie}"></footer>
+
+<script>
+    function filtrarTabla() {
+        const texto = document.getElementById('buscador').value.toLowerCase();
+        const filas = document.querySelectorAll('#tablaPedidos tbody tr');
+        let visibles = 0;
+        filas.forEach(fila => {
+            const mostrar = fila.textContent.toLowerCase().includes(texto);
+            fila.style.display = mostrar ? '' : 'none';
+            if (mostrar) visibles++;
+        });
+        document.getElementById('sinResultados').style.display = visibles === 0 ? 'block' : 'none';
+        document.getElementById('contador').textContent = '(' + visibles + ' encontrados)';
+    }
+    window.onload = () => filtrarTabla();
+</script>
+</body>
+</html>

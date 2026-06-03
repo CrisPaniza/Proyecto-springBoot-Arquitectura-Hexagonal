@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Pedido</title>
+    <th:block th:replace="~{plantillas/partes :: estilos}"></th:block>
+</head>
+<body>
+<header th:replace="~{plantillas/partes :: cabecero}"></header>
+
+<div class="contenido">
+    <div class="formulario-card">
+        <h2>Datos del Pedido</h2>
+
+        <form th:action="@{/pedidos/guardar}" method="post" th:object="${pedido}">
+            <input type="hidden" th:field="*{id}" />
+
+            <p style="font-weight:600; color:var(--texto-suave); margin-bottom:0.5rem; font-size:0.8rem; text-transform:uppercase;">Fechas</p>
+            <div class="form-grid" style="margin-bottom:1.25rem;">
+                <div class="form-grupo">
+                    <label for="fecha">Fecha del Pedido *</label>
+                    <input type="date" id="fecha" th:field="*{fecha}" required />
+                </div>
+                <div class="form-grupo">
+                    <label for="fechaEnvio">Fecha de Envío</label>
+                    <input type="date" id="fechaEnvio" th:field="*{fechaEnvio}" />
+                </div>
+                <div class="form-grupo">
+                    <label for="fechaEntrega">Fecha de Entrega</label>
+                    <input type="date" id="fechaEntrega" th:field="*{fechaEntrega}" />
+                </div>
+            </div>
+
+            <p style="font-weight:600; color:var(--texto-suave); margin-bottom:0.5rem; font-size:0.8rem; text-transform:uppercase;">Partes involucradas</p>
+            <div class="form-grid" style="margin-bottom:1.25rem;">
+                <div class="form-grupo">
+                    <label for="cliente">Cliente *</label>
+                    <input type="text" id="cliente" th:field="*{cliente}" placeholder="Nombre del cliente" required />
+                </div>
+                <div class="form-grupo">
+                    <label for="proveedor">Proveedor *</label>
+                    <input type="text" id="proveedor" th:field="*{proveedor}" placeholder="Nombre del proveedor" required />
+                </div>
+            </div>
+
+            <p style="font-weight:600; color:var(--texto-suave); margin-bottom:0.5rem; font-size:0.8rem; text-transform:uppercase;">Valores y Estado</p>
+            <div class="form-grid" style="margin-bottom:1.25rem;">
+                <div class="form-grupo">
+                    <label for="valor">Valor *</label>
+                    <input type="number" id="valor" th:field="*{valor}" step="0.01" min="0" placeholder="0.00" required />
+                </div>
+                <div class="form-grupo">
+                    <label for="propina">Propina</label>
+                    <input type="number" id="propina" th:field="*{propina}" step="0.01" min="0" placeholder="0.00" />
+                </div>
+                <div class="form-grupo">
+                    <label for="estado">Estado *</label>
+                    <select id="estado" th:field="*{estado}" required>
+                        <option value="">-- Seleccionar --</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Enviado">Enviado</option>
+                        <option value="Entregado">Entregado</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                </div>
+            </div>
+
+            <p style="font-weight:600; color:var(--texto-suave); margin-bottom:0.5rem; font-size:0.8rem; text-transform:uppercase;">Dirección de entrega</p>
+            <div class="form-grid" style="margin-bottom:1.25rem;">
+                <div class="form-grupo">
+                    <label for="pais">País *</label>
+                    <input type="text" id="pais" th:field="*{pais}" placeholder="Ej: Colombia" required />
+                </div>
+                <div class="form-grupo">
+                    <label for="departamento">Departamento *</label>
+                    <input type="text" id="departamento" th:field="*{departamento}" placeholder="Ej: Bolívar" required />
+                </div>
+                <div class="form-grupo">
+                    <label for="ciudad">Ciudad *</label>
+                    <input type="text" id="ciudad" th:field="*{ciudad}" placeholder="Ej: Cartagena" required />
+                </div>
+                <div class="form-grupo form-grid-full">
+                    <label for="nomenclaturaVivienda">Dirección *</label>
+                    <input type="text" id="nomenclaturaVivienda" th:field="*{nomenclaturaVivienda}" placeholder="Ej: Cra 5 #32-15 Apto 201" required />
+                </div>
+            </div>
+
+            <div class="form-acciones">
+                <input type="submit" class="btn btn-exito" value="Guardar Pedido" />
+                <input type="reset"  class="btn btn-secundario" value="Reiniciar" />
+                <a th:href="@{/pedidos}" class="btn btn-secundario">Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer th:replace="~{plantillas/partes :: pie}"></footer>
+</body>
+</html>

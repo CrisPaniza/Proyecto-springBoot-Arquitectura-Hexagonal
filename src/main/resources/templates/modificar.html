@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos del Usuario</title>
+    <th:block th:replace="~{plantillas/partes :: estilos}"></th:block>
+</head>
+<body>
+<header th:replace="~{plantillas/partes :: cabecero}"></header>
+
+<div class="contenido">
+    <div class="formulario-card">
+        <h2 th:text="#{usuario.formulario}">Datos del Usuario</h2>
+
+        <div class="alerta alerta-error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/guardar}" method="post" th:object="${usuario}">
+            <div class="form-grid">
+                <div class="form-grupo">
+                    <label for="cedula" th:text="#{usuario.cedula}">Cédula</label>
+                    <input type="text" id="cedula" name="cedula" th:field="*{cedula}"
+                           th:readonly="${modoEdicion}" required />
+                </div>
+                <div class="form-grupo">
+                    <label for="clave" th:text="#{usuario.clave}">Contraseña</label>
+                    <input type="password" id="clave" name="clave" th:field="*{clave}"
+                           th:placeholder="${modoEdicion} ? 'Dejar en blanco para no cambiar' : 'Mínimo 8 caracteres'" />
+                </div>
+                <div class="form-grupo">
+                    <label for="nombre" th:text="#{usuario.nombre}">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" th:field="*{nombre}" required />
+                </div>
+                <div class="form-grupo">
+                    <label for="email" th:text="#{usuario.email}">Email</label>
+                    <input type="email" id="email" name="email" th:field="*{email}" required />
+                </div>
+                <div class="form-grupo">
+                    <label for="rol" th:text="#{usuario.rol}">Rol</label>
+                    <select id="rol" name="rol" th:field="*{rol}" required>
+                        <option value="">-- Seleccionar --</option>
+                        <option value="ADMIN">ADMIN</option>
+                        <option value="MEMBER">MEMBER</option>
+                        <option value="REVIEWER">REVIEWER</option>
+                    </select>
+                </div>
+                <div class="form-grupo" th:if="${modoEdicion}">
+                    <label for="estado" th:text="#{usuario.estado}">Estado</label>
+                    <select id="estado" name="estado" th:field="*{estado}">
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="INACTIVE">INACTIVE</option>
+                        <option value="PENDING">PENDING</option>
+                        <option value="BLOCKED">BLOCKED</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-acciones">
+                <input type="submit" class="btn btn-exito" th:value="#{accion.agregar}" />
+                <input type="reset"  class="btn btn-secundario" th:value="#{accion.reiniciar}" />
+                <a th:href="@{/}" class="btn btn-secundario" th:text="#{accion.regresar}">Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer th:replace="~{plantillas/partes :: pie}"></footer>
+</body>
+</html>

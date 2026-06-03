@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activación de Cuenta</title>
+    <th:block th:replace="~{plantillas/partes :: estilos}"></th:block>
+</head>
+<body>
+<div style="min-height:100vh; display:flex; align-items:center; justify-content:center;">
+    <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15);
+                border-radius:20px; padding:3rem 2.5rem; max-width:420px; width:90%; text-align:center;">
+
+        <div th:if="${activado}">
+            <div style="font-size:4rem; margin-bottom:1rem;">✅</div>
+            <h2 style="color:#86efac; margin-bottom:0.75rem;">¡Cuenta activada!</h2>
+            <p style="color:rgba(255,255,255,0.7); margin-bottom:2rem;">
+                Tu cuenta ha sido activada correctamente. Ya puedes iniciar sesión.
+            </p>
+            <a th:href="@{/login}"
+               style="display:inline-block; background:linear-gradient(135deg,#3b82f6,#6366f1);
+                      color:#fff; padding:0.75rem 2rem; border-radius:12px;
+                      text-decoration:none; font-weight:600;">
+                Iniciar Sesión
+            </a>
+        </div>
+
+        <div th:if="${!activado}">
+            <div style="font-size:4rem; margin-bottom:1rem;">❌</div>
+            <h2 style="color:#fca5a5; margin-bottom:0.75rem;">Enlace inválido</h2>
+            <p style="color:rgba(255,255,255,0.7); margin-bottom:2rem;">
+                El enlace de activación es inválido o ya expiró (válido por 24 horas).
+                Contacta al administrador para activar tu cuenta manualmente.
+            </p>
+            <a th:href="@{/login}"
+               style="display:inline-block; background:rgba(255,255,255,0.1);
+                      color:#fff; padding:0.75rem 2rem; border-radius:12px;
+                      text-decoration:none; font-weight:600;">
+                Volver al Login
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
